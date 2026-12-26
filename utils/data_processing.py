@@ -68,10 +68,11 @@ def unpackage_replay(trajectories, empty_replay, data_processing="condensed", se
 
                 # unpackage the values
                 related_states = states[idx - sequence_length: idx + 1]  
-                related_bgs, related_meals, related_insulins, _ = zip(*related_states)
+                related_bgs, related_meals, related_insulins, _, related_missing = zip(*related_states)
 
                 # extract the correct metrics
                 extracted_bg = related_bgs[::10]
+                extracted_missing = related_missing[::10]
                 meals_on_board = [np.sum(np.array(related_meals) * decay_state)]
                 insulin_on_board = [np.sum(np.array(related_insulins) * decay_state)]
 
@@ -87,6 +88,7 @@ def unpackage_replay(trajectories, empty_replay, data_processing="condensed", se
 
                 # extract the correct metrics
                 extracted_next_bg = related_next_bgs[::10]
+                extracted_missing = related_missing[::10]
                 next_meals_on_board = [np.sum(np.array(related_next_meals) * decay_state)]
                 next_insulin_on_board = [np.sum(np.array(related_next_insulins) * decay_state)]  
 
