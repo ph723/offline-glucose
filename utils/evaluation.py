@@ -215,7 +215,8 @@ def test_algorithm(env, agent_action, seed=0, max_timesteps=480, sequence_length
                     future_meal = meal_scenario["amount"][index] 
                     
                 meal_input = future_meal/3
-            
+              
+            bg_missing = 0.0
             # add missing data to the dataset
             rand = np.random.rand()
             if (rand < missing_data_prob) or (missing_period > 0):
@@ -224,6 +225,7 @@ def test_algorithm(env, agent_action, seed=0, max_timesteps=480, sequence_length
                     missing_period = np.random.randint(10)
                 next_bg_val = [next_bg_val[0]]
                 next_bg_val[0] = 144 # prev_bg
+                bg_missing = 1.0
                 
             # add compression error
             rand = np.random.rand()
@@ -240,7 +242,7 @@ def test_algorithm(env, agent_action, seed=0, max_timesteps=480, sequence_length
             
             # get the rnn array format for state
             time = ((env.env.time.hour * 60) / 3 + env.env.time.minute / 3)/479
-            next_state = np.array([float(next_bg_val[0]), float(meal_input), float(chosen_action), time], dtype=np.float32)   
+            next_state = np.array([float(next_bg_val[0]), float(meal_input), float(chosen_action), time, bg_missing], dtype=np.float32)   
 
             # update the state stacks
             next_state_stack = np.delete(state_stack, 0, 0)
