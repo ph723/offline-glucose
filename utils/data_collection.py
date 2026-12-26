@@ -222,7 +222,7 @@ def fill_replay(
                 meal_input = future_meal / 3
                 
             # configure the next state  ----------------------------------------
-            
+            bg_missing = 0.0
             # add missing data to the dataset
             rand = np.random.rand()
             if (rand < missing_data_prob) or (missing_period > 0):    
@@ -231,6 +231,7 @@ def fill_replay(
                     missing_period = np.random.randint(10)                    
                 next_bg_val = [next_bg_val[0]]
                 next_bg_val[0] = 144 # prev_bg 
+                bg_missing = 1.0
             
             # add compression error
             rand = np.random.rand()
@@ -246,7 +247,7 @@ def fill_replay(
             compression_period -= 1
             
             time = ((env.env.time.hour * 60)/3 + env.env.time.minute/3)/479            
-            next_state = np.array([next_bg_val[0], meal_input, chosen_action[0], time], dtype=np.float32)                    
+            next_state = np.array([next_bg_val[0], meal_input, chosen_action[0], time, bg_missing], dtype=np.float32)                    
             
             # add a termination penalty
             if done: 
