@@ -84,7 +84,8 @@ class td3_bc:
         self.replay_name = patient_params["replay_name"]  
         self.bas = patient_params["u2ss"] * (patient_params["BW"] / 6000) * 3
         self.env = gym.make(self.env_name)
-        self.action_size, self.state_size = 1, 11  
+        self.action_size = 1
+        self.state_size = 20 if self.params.get("use_missing_flag", False) else 11 
         self.params["state_size"] = self.state_size
         self.sequence_length = 80   
         self.data_processing = "condensed"
