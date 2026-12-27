@@ -77,23 +77,23 @@ def unpackage_replay(trajectories, empty_replay, data_processing="condensed", se
                 insulin_on_board = [np.sum(np.array(related_insulins) * decay_state)]
 
                 # append the state
-                processed_state = list(extracted_bg) + meals_on_board + insulin_on_board
+                processed_state = list(extracted_bg) + list(extracted_missing) + meals_on_board + insulin_on_board
                 processed_states.append(processed_state)   
 
                 # next state -----------------------------------------
 
                 # unpackage the values
                 related_next_states = states[(idx - sequence_length) + 1: idx + 1 + 1]  
-                related_next_bgs, related_next_meals, related_next_insulins, _ = zip(*related_next_states)
+                related_next_bgs, related_next_meals, related_next_insulins, _, related_next_missing = zip(*related_next_states)
 
                 # extract the correct metrics
                 extracted_next_bg = related_next_bgs[::10]
-                extracted_missing = related_missing[::10]
+                extracted_next_missing = related_next_missing[::10]
                 next_meals_on_board = [np.sum(np.array(related_next_meals) * decay_state)]
                 next_insulin_on_board = [np.sum(np.array(related_next_insulins) * decay_state)]  
 
                 # append the state
-                processed_next_state = list(extracted_next_bg) + next_meals_on_board + next_insulin_on_board
+                processed_next_state = list(extracted_next_bg) + list(extracted_next_missing) + next_meals_on_board + next_insulin_on_board
                 processed_next_states.append(processed_next_state) 
 
             # update the counter
