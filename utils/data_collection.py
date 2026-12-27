@@ -118,7 +118,7 @@ def fill_replay(
         insulin_dose = np.array([1/3 * basal_default], dtype=np.float32)
         meal, done, bg_val = 0, False, env.reset()
         time = ((env.env.time.hour * 60) / 3 + env.env.time.minute / 3) / 479
-        state = np.array([bg_val[0], meal, insulin_dose[0], time], dtype=np.float32)
+        state = np.array([bg_val[0], meal, insulin_dose[0], time, 0.0], dtype=np.float32)
         
         # get the meal history for the last 3 hrs
         meal_history = np.zeros(60)
